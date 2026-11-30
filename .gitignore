@@ -1,0 +1,61 @@
+# Dart / Flutter
+.dart_tool/
+.packages
+.pub/
+.pub-cache/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Android / Gradle
+.gradle/
+local.properties
+**/key.properties
+*.jks
+*.keystore
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Apple
+DerivedData/
+.swiftpm/
+Pods/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+# Native build outputs
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+compile_commands.json
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+*service-account*.json
+*google-credentials*.json
+
+# Archives and temporary artifacts
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.tmp
+*.log
