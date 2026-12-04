@@ -10,6 +10,16 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
+/// Resolve paths from the repository root rather than the original author's
+/// local checkout path. CI runs this suite with `app/` as its working directory.
+Directory get _repoRoot {
+  final current = Directory.current;
+  if (File('${current.path}/engine/src/media/audio_decoder.h').existsSync()) {
+    return current;
+  }
+  return current.parent;
+}
+
 /// Mirrors `dwh::ImportLimits` in `engine/src/media/audio_decoder.h`.
 class ExpectedLimits {
   static const int maxChannels = 8;
@@ -22,7 +32,7 @@ class ExpectedLimits {
 void main() {
   group('the engine header states the limits', () {
     final header = File(
-      '/home/user/work/branch/engine/src/media/audio_decoder.h',
+      '${_repoRoot.path}/engine/src/media/audio_decoder.h',
     );
 
     test('the header declares every limit', () {
@@ -38,7 +48,7 @@ void main() {
 
     test('admission is checked from the header, before allocation', () {
       final decoder = File(
-        '/home/user/work/branch/engine/src/media/audio_decoder.cpp',
+        '${_repoRoot.path}/engine/src/media/audio_decoder.cpp',
       ).readAsStringSync();
       // The WAV path must probe the header before calling wav_read, because
       // wav_read sizes its buffer from that header.
@@ -76,7 +86,7 @@ void main() {
 
   group('the Android importer states the same limits', () {
     final kotlin = File(
-      '/home/user/work/branch/app/android/app/src/main/kotlin/com/adrenlabs/dhwoni/FileImportPlugin.kt',
+      '${_repoRoot.path}/app/android/app/src/main/kotlin/com/adrenlabs/dhwoni/FileImportPlugin.kt',
     );
 
     test('the byte ceiling is 512 MiB on disk', () {
@@ -104,7 +114,7 @@ void main() {
     // copy would leave orphan media and a document entry pointing at it. The
     // import path returns a refusal before registering anything.
     final kotlin = File(
-      '/home/user/work/branch/app/android/app/src/main/kotlin/com/adrenlabs/dhwoni/FileImportPlugin.kt',
+      '${_repoRoot.path}/app/android/app/src/main/kotlin/com/adrenlabs/dhwoni/FileImportPlugin.kt',
     ).readAsStringSync();
     final refusalIndex = kotlin.indexOf('refusal(');
     expect(refusalIndex, greaterThan(0));
