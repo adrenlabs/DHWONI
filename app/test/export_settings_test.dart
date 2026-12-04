@@ -11,7 +11,6 @@ import 'package:dhwoni/state/engine_service.dart';
 import 'package:dhwoni/state/export_settings.dart';
 import 'package:dhwoni/state/project_repository.dart';
 import 'package:dhwoni/state/session_controller.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 const String kLibPath = '/home/user/nbuild/libdhwoni_engine.so';

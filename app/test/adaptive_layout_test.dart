@@ -11,7 +11,6 @@ import 'dart:io';
 
 import 'package:dhwoni/theme/adaptive.dart';
 import 'package:dhwoni/theme/tokens.dart';
-import 'package:dhwoni/widgets/console.dart';
 import 'package:dhwoni/screens/mixer_screen.dart';
 import 'package:dhwoni/state/engine_service.dart';
 import 'package:dhwoni/state/project_repository.dart';

@@ -514,7 +514,6 @@ class SessionController extends ChangeNotifier {
   /// address space - there is no second engine and no state to reconcile.
   Future<int> _importOffThread(String path, String assetId) async {
     _importProgress = 0;
-    _importCancelled = false;
     notifyListeners();
     final future = engine.importMediaInBackground(path, assetId);
     var running = true;
@@ -535,7 +534,6 @@ class SessionController extends ChangeNotifier {
   /// Progress of the import in flight (0..1), or null when nothing is importing.
   double? get importProgress => _importProgress;
   double? _importProgress;
-  bool _importCancelled = false;
 
   /// True while a decode is running, so the control can offer CANCEL.
   bool get isImporting => _importProgress != null;
@@ -544,7 +542,6 @@ class SessionController extends ChangeNotifier {
   /// left exactly as it was before the import began.
   void cancelImport() {
     if (_importProgress == null) return;
-    _importCancelled = true;
     _engine?.cancelImport();
     _timelineBanner = 'Cancelling import…';
     notifyListeners();
