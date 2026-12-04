@@ -1,0 +1,42 @@
+name: dhwoni
+description: "Dhwoni - professional mobile audio post-production workstation."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+# Dependency policy: only MIT and Apache-2.0 are permitted (docs/THIRD_PARTY_POLICY.md).
+# Every dependency below was reviewed and pinned; see docs/DEPENDENCY_INVENTORY.md.
+dependencies:
+  flutter:
+    sdk: flutter
+  path_provider: ^2.1.4      # MIT  - app documents / cache directories
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0      # BSD-3-Clause (dev only, not redistributed)
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/
+    # Declared explicitly as well as via the directory above: the branding asset
+    # must be guaranteed present, and an explicit entry is easier to audit.
+    - assets/branding/logo.png
+    - assets/branding/logo@2x.png
+  fonts:
+    - family: InterTight
+      fonts:
+        - asset: assets/fonts/InterTight.ttf
+    - family: SpaceGrotesk
+      fonts:
+        - asset: assets/fonts/SpaceGrotesk.ttf
+    - family: IBMPlexMono
+      fonts:
+        - asset: assets/fonts/IBMPlexMono.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexMonoMedium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexMonoSemiBold.ttf
+          weight: 600

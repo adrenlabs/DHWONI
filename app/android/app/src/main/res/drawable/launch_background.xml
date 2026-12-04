@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Launch screen shown while the Flutter engine initialises.
+
+  The official Dhwoni logo sits centred on the console background (#121417). The
+  logo is the untouched artwork from brand-source/logo.svg: the dark plate is a
+  backdrop only, chosen so the amber arcs and blue disc stay legible.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/console_background" />
+    <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/splash_logo" />
+    </item>
+</layer-list>
