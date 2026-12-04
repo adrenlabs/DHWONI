@@ -195,3 +195,23 @@ jarsigner -verify app/build/app/outputs/bundle/release/app-release.aab
    Gradle, and Flutter compiles the engine for each target ABI.
 8. `app/android/local.properties` is **intentionally absent** — Flutter regenerates
    it from your SDK path on `flutter pub get`.
+
+
+## 8. Repository CI: Android debug APK
+
+The repository workflow is
+`.github/workflows/android-debug.yml`. It runs on pushes affecting the app,
+engine, build guide, or workflow, and can also be started manually with
+`workflow_dispatch`.
+
+The workflow pins Flutter 3.50.1 / Dart 3.14.0, Temurin JDK 17, Android SDK
+Platform 36, Build Tools 36.0.0, NDK 28.2.13676358, and SDK CMake 3.22.1.
+It builds and tests the native engine on the Linux host, runs Flutter analysis
+and tests with the host engine library available, then builds an Android
+`arm64-v8a` debug APK. The APK is uploaded as a GitHub Actions artifact named
+`dhwoni-1.0.0-debug-android-arm64` for 14 days.
+
+A workflow file being present does not mean the workflow passed. Record a
+successful run and inspect its artifact before claiming an APK is built.
+This CI workflow is for a debug APK only; it does not create or use a production
+release keystore.
