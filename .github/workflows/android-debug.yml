@@ -49,7 +49,14 @@ jobs:
           fi
           echo "Using: $SDKMANAGER"
           "$SDKMANAGER" --version
+
+          # sdkmanager closes stdin after accepting all licenses. Temporarily
+          # disable pipefail so the producer's expected SIGPIPE does not fail
+          # the step; the sdkmanager exit code remains the pipeline's status.
+          set +o pipefail
           yes | "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --licenses
+          set -o pipefail
+
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" --install \
             "platform-tools" \
             "platforms;android-36" \
