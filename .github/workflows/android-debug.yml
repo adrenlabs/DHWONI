@@ -84,6 +84,9 @@ jobs:
           cmake -S . -B build -DDHWONI_BUILD_TESTS=ON -DDHWONI_BUILD_FUZZERS=OFF -DCMAKE_BUILD_TYPE=Release
           cmake --build build --parallel 2
           ./build/tests/dhwoni_tests
+          mkdir -p /home/user/nbuild
+          cp build/libdhwoni_engine.so /home/user/nbuild/libdhwoni_engine.so
+          test -s /home/user/nbuild/libdhwoni_engine.so
 
       - name: Install Flutter dependencies
         working-directory: app
@@ -95,8 +98,6 @@ jobs:
 
       - name: Run Flutter tests with native engine
         working-directory: app
-        env:
-          DHWONI_ENGINE_PATH: ${{ github.workspace }}/engine/build/libdhwoni_engine.so
         run: flutter test --reporter expanded
 
       - name: Build Android arm64 debug APK
