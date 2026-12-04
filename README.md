@@ -1,35 +1,38 @@
-# Dhwoni
+# DHWONI
 
-Dhwoni is a mobile-first sound design and audio post-production workstation for Android and iOS.
+DHWONI is a mobile-first professional audio post-production and sound-design workstation.
 
-The product is intended for professional post-production workflows: dialogue and ADR, Foley, production effects, sound effects, backgrounds, music, sound design, mixing, routing, automation, monitoring, and export.
+The current repository contains a Flutter/Dart application, a shared C++20 audio engine, Android and iOS platform scaffolding, project persistence, tests, and engineering documentation.
 
-## Planned technology
+## Workspaces
+
+- EDIT
+- MIX
+- FX
+- MEDIA
+- SET
+
+## Architecture
 
 - **Application UI:** Flutter and Dart
-- **Shared audio engine:** C++20
-- **Dart/native boundary:** C-compatible API exposed through Dart FFI
-- **Native build system:** CMake
-- **Android audio I/O:** Oboe / Android native audio APIs
-- **iOS audio I/O:** Core Audio through a platform adapter
-- **Project metadata:** SQLite, with a versioned project format
+- **Audio engine:** C++20
+- **Native boundary:** C ABI exposed through Dart FFI
+- **Native build:** CMake and Android NDK
+- **Android audio:** native Android audio APIs
+- **iOS:** platform adapter and project scaffold; iOS build is not covered by Android CI
 
-## Repository status
+The real-time audio path is native. The audio callback must not call Dart, allocate memory, block, perform I/O, or synchronously log.
 
-This repository is at the initial planning/bootstrap stage. No production audio engine or application implementation is claimed to exist yet.
+## Build
 
-## Development principles
+See [BUILD.md](BUILD.md) for the pinned toolchain and local build commands.
 
-1. Reuse mature components instead of rewriting solved functionality.
-2. Accept third-party dependencies only after verifying their exact license and dependency tree.
-3. MIT and Apache-2.0 are the approved third-party licenses.
-4. Keep the shared audio engine independent of Flutter UI code.
-5. Keep platform-specific audio I/O behind narrow adapters.
-6. Treat real-time audio safety, deterministic tests, and measurable performance as release requirements.
-7. Do not claim a build or test passed without recorded evidence.
+GitHub Actions workflow: [Android debug APK](.github/workflows/android-debug.yml). It builds the native engine, runs Flutter checks, and produces an Android ARM64 debug APK artifact. A workflow definition is not proof of a successful build; check the run and artifact.
+
+## Engineering status
+
+See [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md), [docs/DEVICE_QA_CHECKLIST.md](docs/DEVICE_QA_CHECKLIST.md), and [docs/UNIFIED-ROADMAP.md](docs/UNIFIED-ROADMAP.md). Build, automated test, and physical-device QA status are tracked separately.
 
 ## Licensing
 
-The repository is public for collaboration and development visibility. **No license is granted to Dhwoni's own source code unless a separate license file is added by the copyright holder.** Third-party components retain their own licenses and notices.
-
-See [Third-party dependency policy](docs/THIRD_PARTY_POLICY.md) and [Architecture](docs/ARCHITECTURE.md).
+DHWONI's original source code is not granted an open-source license by this repository's public visibility. Third-party components retain their own licenses and notices. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/DEPENDENCY_INVENTORY.md](docs/DEPENDENCY_INVENTORY.md).
