@@ -84,8 +84,7 @@ jobs:
           cmake -S . -B build -DDHWONI_BUILD_TESTS=ON -DDHWONI_BUILD_FUZZERS=OFF -DCMAKE_BUILD_TYPE=Release
           cmake --build build --parallel 2
           ./build/tests/dhwoni_tests
-          mkdir -p /home/user/nbuild
-          cp build/libdhwoni_engine.so /home/user/nbuild/libdhwoni_engine.so
+          sudo install -D -m 0644 build/libdhwoni_engine.so /home/user/nbuild/libdhwoni_engine.so
           test -s /home/user/nbuild/libdhwoni_engine.so
 
       - name: Install Flutter dependencies
