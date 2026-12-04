@@ -425,3 +425,35 @@ licence allowlist (B-1/B-2/B-3/B-4), signed APK/AAB.
 **Environment note**: the sandbox reset twice mid-cycle (full filesystem
 restore, no files lost). Toolchain re-provisioned at the project's exact SDK
 (Flutter 3.50.1); cmake re-installed via pip.
+
+
+---
+
+## 10. Repository import and CI status — 2026-12-04
+
+The supplied Dhwoni 1.0.0 source archive was imported into
+`adrenlabs/DHWONI` on branch `main` by commit
+`68c9791` (`chore: import DHWONI 1.0.0 source snapshot`). This is the
+repository import commit, not the source archive's manifest commit.
+
+Verified in this session:
+- The GitHub repository reports `main` with the imported source commit.
+- On the user's Debian ARM64 environment, the native C++20 engine built and
+  its test executable reported `RESULT passed=159 failed=0`.
+- A GitHub Actions workflow was added at
+  `.github/workflows/android-debug.yml` to run native tests, Flutter analysis
+  and tests, and build the Android ARM64 debug APK.
+
+Not yet verified:
+- The GitHub Actions workflow has not yet produced a run for the import or
+  workflow commit.
+- Flutter analysis and Flutter tests have not yet been run against this import
+  in CI.
+- No Android APK artifact has yet been produced or inspected from this
+  repository workflow.
+- Physical-device audio QA remains separate from a successful compile.
+
+Do not interpret earlier status sections in this file as evidence for the
+current imported snapshot where their file counts, test counts, toolchain
+versions, or signing setup differ. The current source and latest CI run are
+authoritative for this import.
